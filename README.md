@@ -1,11 +1,22 @@
 # Kinopoisk-autotests
 
-## Шаблон для автоматизации тестирования на python
+## Описание
+
+Тестирует функции Кинопоиска такие как:
+- Поиск фильма по названию
+- Поиск сериала по частичному названию
+- Открытие карточки фильма
+- Просмотр рецензий
+- Переход на страницу автора рецензии
+- Тестирование API-взаимодействий сайта
+
 
 ### Шаги
 1. Склонировать проект 'git clone https://github.com/pshonkinav777-netizen/Kinopoisk-autotests.git
 2. Установить зависимости
 3. Запустить тесты 'pytest'
+4. Для запуска только UI-тестов 'pytest -m "ui" --alluredir=allure-results '
+4. Для запуска только API-тестов 'pytest -m "api" --alluredir=allure-results '
 4. Сгенерировать отчет 'allure generate allure-files -o allure-report'
 5. Открыть отчет 'allure open allure-report'
 
@@ -13,14 +24,14 @@
 - pytest
 - selenium
 - requests
-- _sqlalchemy_
+- python-dotenv
 - allure
-- config
 
 ### Структура:
 - ./tests - тесты
-- ./pages - описание страниц
-- ./api - хелперы для работы с API
+- ./pages - описание страниц UI
+- ./api - описание страниц API
+
 
 
 ### Полезные ссылки
@@ -33,3 +44,4 @@
 - pip install webdriver-manager
 - pip install allure-pytest
 - pip install requests
+- pip install python-dotenv
