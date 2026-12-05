@@ -2,3 +2,4 @@ selenium
 pytest
 requests
 python-dotenv
+allure-pytest
