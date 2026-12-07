@@ -1,1 +1,0 @@
-{"uuid": "add75768-595d-42e1-9d16-af934deb7b75", "children": ["34a80ecf-fea2-45b4-a3bf-f79768f7e151"], "befores": [{"name": "kinopoisk_page", "status": "passed", "start": 1796391881289, "stop": 1796391881289}], "afters": [{"name": "kinopoisk_page::<lambda>", "start": 1796391895911}], "start": 1796391881289, "stop": 1796391895911}
