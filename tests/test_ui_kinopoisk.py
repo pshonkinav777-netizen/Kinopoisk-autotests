@@ -17,7 +17,7 @@ def test_find_film_title(kinopoisk_page):
     with allure.step("Открытие стартовой страницы Кинопоиска"):
         kinopoisk_page.open_start_page()
     with allure.step("Ввод названия фильма в поисковой строке"):
-        kinopoisk_page.input_film_title()
+        kinopoisk_page.input_title("Интерстеллар")
     with allure.step("Поиск локаторов отображения и текста названия фильма"):
         title = kinopoisk_page.get_title_displayed()
         title_2 = kinopoisk_page.get_title()
@@ -43,7 +43,7 @@ def test_partial_series_title(kinopoisk_page):
     with allure.step("Открытие стартовой страницы Кинопоиска"):
         kinopoisk_page.open_start_page()
     with allure.step("Ввод частичного названия сериала в поисковой строке"):
-        kinopoisk_page.input_partial_series_title()
+        kinopoisk_page.input_title("Игра")
     with allure.step("Поиск локаторов отображения и текста названия сериала"):
         title = kinopoisk_page.get_title_displayed()
         title_2 = kinopoisk_page.get_title()
@@ -65,7 +65,7 @@ def test_film_profile(kinopoisk_page, film_page):
     with allure.step("Открытие стартовой страницы Кинопоиска"):
         kinopoisk_page.open_start_page()
     with allure.step("Ввод названия фильма в поисковой строке"):
-        kinopoisk_page.input_film_title()
+        kinopoisk_page.input_title("Интерстеллар")
     with allure.step("Открытие карточку фильма"):
         film_page.open_film_profile()
     with allure.step("Поиск локаторов отображения названия,"
@@ -97,7 +97,7 @@ def test_film_reviev(kinopoisk_page, film_page, reviev):
     with allure.step("Открытие стартовой страницы Кинопоиска"):
         kinopoisk_page.open_start_page()
     with allure.step("Ввод названия фильма в поисковой строке"):
-        kinopoisk_page.input_film_title()
+        kinopoisk_page.input_title("Интерстеллар")
     with allure.step("Открытие карточки фильма"):
         film_page.open_film_profile()
     with allure.step("Нажатие на ссылку 'Рецензии'"):
@@ -128,7 +128,7 @@ def test_author_profile(kinopoisk_page, film_page, reviev, reviev_author):
     with allure.step("Открытие стартовой страницы Кинопоиска"):
         kinopoisk_page.open_start_page()
     with allure.step("Ввод названия фильма в поисковой строке"):
-        kinopoisk_page.input_film_title()
+        kinopoisk_page.input_title("Интерстеллар")
     with allure.step("Открытие карточки фильма"):
         film_page.open_film_profile()
     with allure.step("Нажатие на ссылку рецензий"):

@@ -24,38 +24,39 @@ class KinopoiskUi:
         :return: None, так как метод ничего не возвращает.
         """
         self.driver.get('https://www.kinopoisk.ru')
-        element = self.wait.until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, '[aria-label="Закрыть коммуникацию"]')))
-        element.click()
+        try:
+            element = self.wait.until(
+                EC.presence_of_element_located(
+                    (By.CSS_SELECTOR, '[aria-label="Закрыть коммуникацию"]'))
+            )
+            element.click()
+        except Exception as e:
+            print("Баннер не найден или произошла другая ошибка: ", e)
 
-    @allure.step("Ввод названия фильма")
-    def input_film_title(self) -> None:
+    # @allure.step("Открытие страницы Кинопоиска")
+    # def open_start_page(self) -> None:
+    #     """
+    #     Открывает страницу Кинопоиска и закрывает баннер.
+
+    #     :return: None, так как метод ничего не возвращает.
+    #     """
+    #     self.driver.get('https://www.kinopoisk.ru')
+    #     element = self.wait.until(
+    #         EC.presence_of_element_located(
+    #             (By.CSS_SELECTOR, '[aria-label="Закрыть коммуникацию"]')))
+    #     element.click()
+
+    @allure.step("Ввод названия фильма или сериала")
+    def input_title(self, title: str) -> None:
         """
-        Находит поисковую строку,
-        вводит название фильма и кликает кнопку 'Найти'.
+        Находит поисковую строку, вводит название и кликает кнопку 'Найти'.
 
+        :param title: Название фильма или сериала для поиска.
         :return: None, так как метод ничего не возвращает.
         """
         search_bar = self.wait.until(EC.presence_of_element_located(
             (By.CSS_SELECTOR, '[aria-controls="suggest-container"]')))
-        search_bar.send_keys('Интерстеллар')
-        find_button = self.wait.until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, '[aria-label="Найти"]')))
-        find_button.click()
-
-    @allure.step("Ввод частичного названия сериала")
-    def input_partial_series_title(self) -> None:
-        """
-        Вводит частичное название сериала
-        в поисковой строке и кликает кнопку 'Найти'.
-
-        :return: None, так как метод ничего не возвращает.
-        """
-        search_bar = self.wait.until(EC.presence_of_element_located(
-            (By.CSS_SELECTOR, '[aria-controls="suggest-container"]')))
-        search_bar.send_keys('Игра')
+        search_bar.send_keys(title)
         find_button = self.wait.until(
             EC.presence_of_element_located(
                 (By.CSS_SELECTOR, '[aria-label="Найти"]')))

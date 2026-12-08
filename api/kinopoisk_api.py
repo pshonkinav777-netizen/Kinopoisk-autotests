@@ -49,6 +49,8 @@ class KinopoiskApi:
 
         :return: bool, True если рейтинг в диапазоне от 0 до 10, иначе False.
         """
+        if rating is None or not isinstance(rating, (int, float)):
+            return False
         return 0 <= rating <= 10
 
     @allure.step("Получение рейтинга от 0 до 100")
@@ -58,4 +60,6 @@ class KinopoiskApi:
 
         :return: bool, True если рейтинг в диапазоне от 0 до 100, иначе False.
         """
+        if rating is None or not isinstance(rating, (int, float)):
+            return False
         return 0 <= rating <= 100
